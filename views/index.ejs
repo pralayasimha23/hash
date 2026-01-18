@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>pHash Image Deduplication – Local Test</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #111; color: #fff }
+    .box { border: 1px dashed #555; padding: 20px; margin-bottom: 20px }
+    button { padding: 10px 15px }
+    img { margin: 5px; border-radius: 4px }
+    table { border-collapse: collapse; margin-top: 20px }
+    td, th { border: 1px solid #555; padding: 8px }
+  </style>
+</head>
+<body>
+
+<h2>pHash Image Deduplication – Local Test</h2>
+
+<form action="/upload" method="POST" enctype="multipart/form-data" class="box">
+  <input type="file" name="images" multiple accept="image/*">
+  <br><br>
+  <button type="submit">Upload & Deduplicate</button>
+</form>
+
+<% if (result) { %>
+  <h3>Unique Images (<%= result.length %>)</h3>
+  <table>
+    <tr>
+      <th>File</th>
+      <th>pHash</th>
+    </tr>
+    <% result.forEach(r => { %>
+      <tr>
+        <td><%= r.name %></td>
+        <td><%= r.phash %></td>
+      </tr>
+    <% }) %>
+  </table>
+<% } %>
+
+</body>
+</html>
